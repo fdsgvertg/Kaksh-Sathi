@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Breezy PNG Cursor</title>
+  <style>
+    body {
+      cursor: none; /* Hide default cursor */
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #89CFF0, #b19cd9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    h1 {
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    /* Main cursor uses your PNG */
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 48px;   /* adjust to your image size */
+      height: 48px;  /* adjust to your image size */
+      background: url('cursor.png') no-repeat center/contain;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+    }
+
+    /* Trailing breeze particles */
+    .trail {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      pointer-events: none;
+      opacity: 0.7;
+      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+      z-index: 9998;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌬 Move your mouse to see the breezy PNG cursor</h1>
+  <div class="cursor"></div>
+
+  <script>
+    const cursor = document.querySelector('.cursor');
+    let mouseX = 0, mouseY = 0;
+    let posX = 0, posY = 0;
+
+    // Track mouse and create trailing particles
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      const trail = document.createElement('div');
+      trail.classList.add('trail');
+      trail.style.left = `${mouseX}px`;
+      trail.style.top = `${mouseY}px`;
+      document.body.appendChild(trail);
+
+      // Slight random drift for breezy effect
+      const driftX = (Math.random() - 0.5) * 20;
+      const driftY = (Math.random() - 0.5) * 20;
+      setTimeout(() => {
+        trail.style.opacity = '0';
+        trail.style.transform = `translate(${driftX}px, ${driftY}px) scale(0.5)`;
+        setTimeout(() => trail.remove(), 400);
+      }, 40);
+    });
+
+    // Smooth follow animation for main cursor
+    function animate() {
+      posX += (mouseX - posX) * 0.15;
+      posY += (mouseY - posY) * 0.15;
+      cursor.style.transform = `translate(${posX}px, ${posY}px)`;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>

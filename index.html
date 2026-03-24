@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaksh Sathi</title>
+<link rel="stylesheet" href="index.css">
+
+<!-- Custom Breezy Cursor -->
+<style>
+  body { cursor: none; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 48px;
+    height: 48px;
+    background: url('cursor.png') no-repeat center/contain;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+  }
+  .trail {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    opacity: 0.7;
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    z-index: 9998;
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const cursor = document.createElement('div');
+  cursor.className = 'cursor';
+  document.body.appendChild(cursor);
+
+  let mouseX = 0, mouseY = 0, posX = 0, posY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    const trail = document.createElement('div');
+    trail.className = 'trail';
+    trail.style.left = mouseX + 'px';
+    trail.style.top = mouseY + 'px';
+    document.body.appendChild(trail);
+
+    const driftX = (Math.random() - 0.5) * 20;
+    const driftY = (Math.random() - 0.5) * 20;
+    setTimeout(() => {
+      trail.style.opacity = '0';
+      trail.style.transform = `translate(${driftX}px, ${driftY}px) scale(0.5)`;
+      setTimeout(() => trail.remove(), 400);
+    }, 40);
+  });
+
+  function animate() {
+    posX += (mouseX - posX) * 0.15;
+    posY += (mouseY - posY) * 0.15;
+    cursor.style.transform = `translate(${posX}px, ${posY}px)`;
+    requestAnimationFrame(animate);
+  }
+  animate();
+});
+</script>
+<!-- End Custom Breezy Cursor -->
+
+<style>
+/* Mobile Fixes */
+.container {
+  text-align: center;
+  width: 100%;
+  max-width: 450px;
+  padding: 20px;
+}
+
+.menu-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+</style>
+
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">KAKSH SATHI</h1>
+    <p class="subtitle">Where you can find<br>Everything</p>
+
+    <div class="menu-wrapper">
+      <div class="circle center">
+        <img src="assets/images/logo-kaksh-sathi.png" alt="Kaksh Sathi Logo">
+        <span>KAKSH SATHI</span>
+      </div>
+      <div class="item item1">
+        <img src="assets/images/food.png" alt="Food"><span>Food</span>
+      </div>
+      <div class="item item2">
+        <img src="assets/images/room.png" alt="Rooms"><span>Rooms</span>
+      </div>
+      <div class="item item3">
+        <img src="assets/images/mates.png" alt="Mates"><span>Mates</span>
+      </div>
+      <div class="item item4">
+        <img src="assets/images/vehicle.png" alt="Vehicles"><span>Vehicles</span>
+      </div>
+    </div>
+
+    <p class="member-text">Be a member of us!</p>
+
+    <div class="buttons">
+      <a href="login.html" class="btn">Login</a>
+      <a href="signup.html" class="btn">Signup</a>
+      <a href="guest_login.php" class="btn">Login as Guest</a>
+    </div>
+
+    <div class="footer-tags">
+      hostel ☆ pg ☆ flat ☆ roommates ☆ more
+    </div>
+  </div>
+</body>
+</html>

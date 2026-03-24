@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Custom Breezy Cursor -->
+<style>
+  body { cursor: none; }
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 48px;
+    height: 48px;
+    background: url('cursor.png') no-repeat center/contain;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+  }
+  .trail {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    opacity: 0.7;
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    z-index: 9998;
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Main cursor element
+  const cursor = document.createElement('div');
+  cursor.className = 'cursor';
+  document.body.appendChild(cursor);
+
+  let mouseX = 0, mouseY = 0, posX = 0, posY = 0;
+
+  // Track mouse and create breeze trail
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    const trail = document.createElement('div');
+    trail.className = 'trail';
+    trail.style.left = mouseX + 'px';
+    trail.style.top = mouseY + 'px';
+    document.body.appendChild(trail);
+
+    const driftX = (Math.random() - 0.5) * 20;
+    const driftY = (Math.random() - 0.5) * 20;
+    setTimeout(() => {
+      trail.style.opacity = '0';
+      trail.style.transform = `translate(${driftX}px, ${driftY}px) scale(0.5)`;
+      setTimeout(() => trail.remove(), 400);
+    }, 40);
+  });
+
+  // Smooth follow animation
+  function animate() {
+    posX += (mouseX - posX) * 0.15;
+    posY += (mouseY - posY) * 0.15;
+    cursor.style.transform = `translate(${posX}px, ${posY}px)`;
+    requestAnimationFrame(animate);
+  }
+  animate();
+});
+</script>
+<!-- End Custom Breezy Cursor -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .contact-section {
+        display: flex;
+        flex-wrap: wrap;
+        height: 300px;
+    }
+
+    .about {
+        flex: 1;
+        background-color: #1E5F73; /* Dark teal */
+        color: white;
+        padding: 40px;
+        border-top-right-radius: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .contact {
+        flex: 1;
+        background-color: #FFD700; /* Yellow */
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .contact h2 {
+        margin: 0;
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .contact a {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+        gap: 10px;
+    }
+
+    .contact img {
+        width: 30px;
+        height: 30px;
+    }
+
+    @media (max-width: 768px) {
+        .contact-section {
+            flex-direction: column;
+            height: auto;
+        }
+
+        .about {
+            border-radius: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="contact-section">
+    <div class="about">
+        <div>
+            <h1>About Kaksh Sathi</h1>
+            <p>This website is designed to make student life simpler and more connected. 
+            From rooms, meals, and roommates to study materials, guidance, bikes, 
+            and events — everything is available in one place. Our mission is to support 
+            students with the right resources and opportunities at the right time.</p>
+        </div>
+    </div>
+    <div class="contact">
+        <h2>Contact Us!!</h2>
+        <a href="mailto:Kakshsathi@gmail.com" target="_blank">
+            <img src="https://img.icons8.com/color/48/000000/gmail--v1.png"/> Gmail
+        </a>
+        <a href="https://www.instagram.com/kakshsathi?igsh=MWV0cXR1aDhhcjhxdQ%3D%3D&utm_source=qr" target="_blank">
+            <img src="https://img.icons8.com/color/48/000000/instagram-new--v1.png"/> Instagram
+        </a>
+        <a href="https://chat.whatsapp.com/Iud82fuPssh51x5IzTh1Tg?mode=ems_copy_c" target="_blank">
+            <img src="https://img.icons8.com/color/48/000000/whatsapp.png"/> WhatsApp
+        </a>
+        <a href="https://www.linkedin.com/in/yourprofile" target="_blank">
+            <img src="https://img.icons8.com/color/48/000000/linkedin.png"/> LinkedIn
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

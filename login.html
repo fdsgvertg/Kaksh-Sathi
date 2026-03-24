@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Custom Breezy Cursor -->
+<style>
+  body { cursor: none; }
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 48px;
+    height: 48px;
+    background: url('cursor.png') no-repeat center/contain;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+  }
+  .trail {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    opacity: 0.7;
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    z-index: 9998;
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Main cursor element
+  const cursor = document.createElement('div');
+  cursor.className = 'cursor';
+  document.body.appendChild(cursor);
+
+  let mouseX = 0, mouseY = 0, posX = 0, posY = 0;
+
+  // Track mouse and create breeze trail
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    const trail = document.createElement('div');
+    trail.className = 'trail';
+    trail.style.left = mouseX + 'px';
+    trail.style.top = mouseY + 'px';
+    document.body.appendChild(trail);
+
+    const driftX = (Math.random() - 0.5) * 20;
+    const driftY = (Math.random() - 0.5) * 20;
+    setTimeout(() => {
+      trail.style.opacity = '0';
+      trail.style.transform = `translate(${driftX}px, ${driftY}px) scale(0.5)`;
+      setTimeout(() => trail.remove(), 400);
+    }, 40);
+  });
+
+  // Smooth follow animation
+  function animate() {
+    posX += (mouseX - posX) * 0.15;
+    posY += (mouseY - posY) * 0.15;
+    cursor.style.transform = `translate(${posX}px, ${posY}px)`;
+    requestAnimationFrame(animate);
+  }
+  animate();
+});
+</script>
+<!-- End Custom Breezy Cursor -->
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Kaksh Sathi Login</title>
+  <style>
+    /* Background Gradient */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #f8f0ff 100%);
+      color: #333;
+    }
+
+    /* Login Box */
+    .login-box {
+      background: rgba(255,255,255,0.75);
+      padding: 2rem 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .login-box h1 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      color: #1a2c4f;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #dbe4ff;
+      font-size: 0.95rem;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      background: #c7d2fe;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.3);
+    }
+
+    input[type="submit"] {
+      background: #facc15;
+      border: none;
+      border-radius: 6px;
+      padding: 0.6rem 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.1s ease;
+    }
+
+    input[type="submit"]:hover {
+      background: #eab308;
+      transform: translateY(-1px);
+    }
+
+    p {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    p a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    p a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>Welcome to Kaksh Sathi</h1>
+    <form action="login_process.php" method="POST">
+      <label for="username">User name</label>
+      <input type="text" id="username" name="username" placeholder="please enter your name" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="please enter your password" required>
+
+      <input type="submit" value="Login">
+    </form>
+    <p>No account? <a href="signup.html">Sign up</a></p>
+  </div>
+</body>
+</html>

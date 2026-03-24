@@ -1,0 +1,122 @@
+body {
+  background: #f8f8f8;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  color: #003049;
+}
+
+/* Container */
+.container {
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Title */
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #ffb703;
+  margin-bottom: 40px;
+}
+
+/* Menu Wrapper for Semi-Circle Layout */
+.menu-wrapper {
+  position: relative;
+  width: 400px;
+  height: 180px;
+  margin: 0 auto 50px;
+}
+
+/* Center Logo */
+.center {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.center img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.center span {
+  display: block;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+/* Items Positioned in Semi-Circle */
+.item {
+  position: absolute;
+  text-align: center;
+  opacity: 0.9; /* non-clickable dimmed */
+}
+
+.item img {
+  width: 80px;
+  height: 80px;
+  border-radius: 80%;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  object-fit: cover;
+}
+
+.item span {
+  display: block;
+  font-size: 0.95rem;
+  margin-top: 10px;
+}
+
+/* Semi-circle positioning (using polar coordinates approximations) */
+.item1 { top: -30px; left: 20%; }   /* Food */
+.item2 { top: 70px; left: 5%; } /* Rooms */
+.item3 { top: 70px; right: 5%; }/* Mates */
+.item4 { top: -30px; right: 20%; }  /* Vehicles */
+
+/* Member Text */
+.member-text {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.btn {
+  background-color: #ffb703;
+  color: #003049;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* Footer */
+.footer-tags {
+  font-size: 0.85rem;
+  color: #003049;
+}
